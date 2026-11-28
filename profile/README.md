@@ -7,61 +7,39 @@
 
 ---
 
-**Outliers Analytics** is a data science organization focused on applying electoral and socio-demographic data to build data-driven strategies for elections. Our mission is to turn public data into actionable insight through rigorous analysis, modeling, and visualization.
+**Outliers Analytics** is electoral intelligence with statistical rigor. We turn Brazilian public data from the TSE (the electoral court) and the IBGE (the census bureau) into answers a campaign can act on, and we say how sure each answer is.
 
-In parallel with our applied work, we also develop and release open-source statistical tools for Python, aimed at making data science workflows cleaner, faster, and more effective.
+> *An outlier is the one who stands out from the crowd.*
 
-## 🧰 Open-Source Tools
+## 🗳️ What the platform answers
 
-### [DadosAbertosBrasil](https://github.com/GusFurtado/DadosAbertosBrasil)
+**Voters**
+- **Who is my voter?** Which slices of the electorate (gender, age, race, schooling, income) go with a candidate's or party's vote, polling place by polling place.
+- **Who didn't vote?** Abstention, blank and null votes, and the profile of the places where people stayed home.
 
-**DadosAbertosBrasil** is a Python package for accessing open data and APIs of the Brazilian
-government, wrapping sources like IBGE, IPEA, and the Chamber of Deputies into a single
-`pandas`-friendly interface:
+**Candidates**
+- **Who won?** Winners by municipality or polling place, in a whole election, a head-to-head or a chosen group.
+- **Who should share my ticket?** Running mates who are strong where you are weak, from how two candidates' votes move together across polling places.
+- **Where are the strongholds?** Each candidate's or party's vote share on the map, down to the polling place.
+- **Where is the race tightest?** Effective number of candidates and parties (Laakso–Taagepera).
+- **Where did a party grow or shrink?** Vote-share change between two elections for the same office.
 
-- Socio-economic, demographic, and geographic series from IBGE
-- Macroeconomic data from IPEA
-- Legislative data from the Chamber of Deputies
-- Helpers for cleaning and cross-referencing Brazilian datasets
+**Simulators**
+- **Vote simulator:** a hypothetical scenario built from the real size of each group of voters.
+- **Regression model:** multiple linear regression of the vote on census, GDP, population and religion data, at the finest geography with enough sample, with a warning when residuals show spatial autocorrelation (Moran's I).
+- **Social media relevance:** compare profiles from the numbers you enter.
 
-### [MarkoWizard](https://github.com/OutliersAnalytics/MarkoWizard)
+## 📐 How we work
 
-**MarkoWizard** is a Python toolkit for [Markowitz](https://en.wikipedia.org/wiki/Modern_portfolio_theory) mean-variance portfolio optimization.
-It turns a table of asset returns into an efficient frontier and an optimal allocation, with:
+- **Public data only:** official TSE and IBGE datasets, joined at the polling place level. Each polling place is matched to its census tract by its coordinates.
+- **Honest about inference:** the vote is secret, so "a candidate does well among women" means "does well where there are more women voters". That is an ecological correlation, and the platform says "probably", not "certainly".
+- **Methods in the open:** every page lists its data, its method and its references. See [sources and methods](https://outliers.app.br/ajuda.html) (in Portuguese).
 
-- Efficient-frontier optimization via `scipy.optimize`
-- Capital allocation line for mixing risky portfolios with a risk-free asset
-- Plotly visualizations — efficient frontier, allocation pie, CAL, correlation heatmaps, price timelines
-- Optional market-data fetching through [yfinance](https://github.com/ranaroussi/yfinance)
-- An interactive FastAPI web app with a dark-themed frontend
+**Coverage today:** votes and electorate profile for the state of São Paulo, from 2014 to 2026, plus the presidential vote for the whole country (2014, 2018, 2022 and 2026).
 
-Useful for analysts exploring risk-return trade-offs in asset allocation.
-
-### [statsjunk](https://github.com/OutliersAnalytics/statsjunk)
-
-**statsjunk** is a framework-free Python library of general-purpose statistical functions —
-correlation, regression, spatial autocorrelation, and prediction-model sample size calculations:
-
-- Pearson and Spearman correlation, with confidence intervals
-- Simple and multiple linear regression
-- Global Moran's I spatial autocorrelation
-- Minimum sample size for prediction models (a Python port of R's `pmsampsize`)
-
-Ideal for dropping a well-tested, typed statistical function into a pipeline without reaching for R.
-
-### [Cellmate](https://github.com/OutliersAnalytics/cellmate)
-
-**Cellmate** is a lightweight Python package for creating and managing styled Excel spreadsheets using [OpenPyXL](https://openpyxl.readthedocs.io/).  
-It simplifies the process of generating reports with features like:
-
-- Table formatting with headers and borders  
-- Cell-level styling (alignment, font, number format, etc.)  
-- Reusable components for programmatic report generation  
-- Seamless integration into Python data pipelines
-
-Ideal for data scientists and analysts who need to export structured reports directly from code.
+The platform is not open to the public yet. More at [outliers.app.br](https://outliers.app.br).
 
 ## 📫 Contact
 
-Got questions, suggestions, or collaboration ideas?  
-Reach us via [LinkedIn](https://www.linkedin.com/in/gustavo-furtado/).
+Got questions or want to know more?  
+Write to [contato@outliers.app.br](mailto:contato@outliers.app.br) or find us on [LinkedIn](https://www.linkedin.com/company/outliersanalytics).
